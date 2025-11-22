@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Գաղտնի Սանտա - Ալեն</title>
+    <style>
+        /* COPY OF STYLES FROM INDEX.HTML FOR CONSISTENCY */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --text-color: #ffffff;
+            --sphere-size: 250px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1a2a6c, #b21f1f, #fdbb2d);
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            background-color: #090A0F;
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            padding: 2rem;
+            text-align: center;
+            z-index: 10;
+            max-width: 90%;
+            width: 400px;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sphere & Reveal Animations */
+        .sphere-container {
+            position: relative;
+            width: var(--sphere-size);
+            height: var(--sphere-size);
+            margin: 0 auto 2rem auto;
+            perspective: 1000px;
+            z-index: 5;
+        }
+
+        .sphere {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05) 20%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0.4) 100%);
+            box-shadow:
+                inset -10px -10px 20px rgba(0, 0, 0, 0.5),
+                inset 10px 10px 20px rgba(255, 255, 255, 0.2),
+                0 0 30px rgba(100, 200, 255, 0.3),
+                0 0 60px rgba(100, 200, 255, 0.1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .sphere::after {
+            content: '';
+            position: absolute;
+            top: 5%;
+            left: 10%;
+            width: 25%;
+            height: 15%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 70%);
+            filter: blur(2px);
+            transform: rotate(-45deg);
+        }
+
+        .sphere-content {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .sphere-content.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes magic-spin {
+            0% {
+                transform: rotate(0deg) scale(1);
+                filter: hue-rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.1);
+                filter: hue-rotate(180deg);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 30px rgba(100, 200, 255, 0.3), 0 0 60px rgba(100, 200, 255, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(100, 200, 255, 0.6), 0 0 80px rgba(100, 200, 255, 0.3);
+            }
+        }
+
+        .sphere.divining {
+            animation: magic-spin 1s linear infinite;
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.8), 0 0 120px rgba(200, 100, 255, 0.6);
+        }
+
+        .sphere.pulsing {
+            animation: pulse-glow 3s infinite;
+        }
+
+        .result-text {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            :root {
+                --sphere-size: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="glass-panel">
+        <div class="sphere-container">
+            <div class="sphere divining" id="reveal-sphere">
+                <div class="sphere-content" id="sphere-text">Գուշակում եմ...</div>
+            </div>
+        </div>
+
+        <div id="result-container" style="opacity: 0; transition: opacity 1s;">
+            <p class="result-text">Քո թոռնիկն է՝</p>
+            <h2 id="result-name" style="font-size: 2rem; font-weight: bold; text-shadow: 0 0 10px gold;">
+                <!-- TARGET NAME GOES HERE -->
+                Արմինե
+            </h2>
+            
+        </div>
+    </div>
+
+    <script>
+        // Snow
+        function createSnow() {
+            const snowContainer = document.getElementById('snow');
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('snowflake');
+                flake.innerHTML = '❄';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                flake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                snowContainer.appendChild(flake);
+            }
+        }
+        createSnow();
+
+        // Reveal Logic
+        const sphere = document.getElementById('reveal-sphere');
+        const sphereText = document.getElementById('sphere-text');
+        const resultContainer = document.getElementById('result-container');
+        
+
+        window.addEventListener('load', () => {
+            // Start magic immediately
+            sphereText.classList.add('visible');
+            
+
+            setTimeout(() => {
+                // Stop spinning, show result
+                sphere.classList.remove('divining');
+                sphere.classList.add('pulsing');
+                sphereText.classList.remove('visible'); // Fade out "Divining..."
+
+                setTimeout(() => {
+                    // Show Name inside sphere (Optional, or just keep it glowing)
+                    // sphereText.textContent = "Արմինե"; 
+                    // sphereText.classList.add('visible');
+
+                    // Show result below
+                    resultContainer.style.opacity = '1';
+                }, 500);
+            }, 3000);
+        });
+    </script>
+</body>
+
+</html>
